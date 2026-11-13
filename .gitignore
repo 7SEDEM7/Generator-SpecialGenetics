@@ -1,0 +1,15 @@
+
+# Python virtualne prostredie
+.venv/
+venv/
+
+# Docasne Python subory
+__pycache__/
+*.pyc
+
+# Nastavenia PyCharmu
+.idea/
+
+# Docasne subory
+*.tmp
+~$*

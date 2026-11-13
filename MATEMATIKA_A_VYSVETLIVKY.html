@@ -1,0 +1,1119 @@
+
+<!DOCTYPE html>
+<html lang="sk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Matematika a vysvetlivky | Prípad dvoch populácií</title>
+
+    <style>
+        :root {
+            --navy: #17365d;
+            --blue: #3478b8;
+            --green: #269179;
+            --red: #d65b5b;
+            --gold: #d8a43b;
+            --text: #26374b;
+            --muted: #68798b;
+            --background: #f3f6fa;
+            --border: #dce4ed;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            color: var(--text);
+            font-family: "Segoe UI", Arial, sans-serif;
+            line-height: 1.75;
+        }
+
+        .container {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 35px 25px 70px;
+        }
+
+        header {
+            padding: 55px 50px;
+            background: linear-gradient(
+                125deg,
+                #17365d,
+                #285e83
+            );
+            color: white;
+            border-radius: 18px;
+            margin-bottom: 26px;
+        }
+
+        header h1 {
+            font-size: 38px;
+            line-height: 1.2;
+            margin: 10px 0 15px;
+        }
+
+        header p {
+            color: #dce9f4;
+            max-width: 700px;
+            margin: 0;
+        }
+
+        .eyebrow {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        nav {
+            padding: 25px 30px;
+            background: white;
+            border-radius: 14px;
+            margin-bottom: 25px;
+            border: 1px solid var(--border);
+        }
+
+        nav h2 {
+            margin-top: 0;
+            font-size: 18px;
+        }
+
+        nav a {
+            display: block;
+            color: var(--blue);
+            text-decoration: none;
+            padding: 5px 0;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        section {
+            background: white;
+            border-radius: 15px;
+            padding: 35px 42px;
+            margin-bottom: 24px;
+            border: 1px solid var(--border);
+        }
+
+        h2 {
+            color: var(--navy);
+            font-size: 25px;
+            margin-top: 0;
+            line-height: 1.3;
+        }
+
+        h3 {
+            color: #285e83;
+            font-size: 19px;
+            margin-top: 28px;
+        }
+
+        p {
+            margin: 12px 0;
+        }
+
+        .formula {
+            background: #f3f7fc;
+            border: 1px solid #e1eaf4;
+            border-left: 4px solid var(--blue);
+            border-radius: 9px;
+            padding: 22px;
+            margin: 22px 0;
+            text-align: center;
+            overflow-x: auto;
+            font-size: 22px;
+        }
+
+        math {
+            font-family: "Cambria Math", serif;
+        }
+
+        .example {
+            background: #f5faf8;
+            border-left: 4px solid var(--green);
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin: 20px 0;
+        }
+
+        .example strong {
+            color: #16745e;
+        }
+
+        .note {
+            background: #fff9ec;
+            border-left: 4px solid var(--gold);
+            padding: 18px 22px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        th {
+            background: var(--navy);
+            color: white;
+            padding: 13px;
+            text-align: left;
+        }
+
+        td {
+            border-bottom: 1px solid var(--border);
+            padding: 12px 13px;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #f6f9fc;
+        }
+
+        code {
+            background: #edf2f7;
+            border-radius: 4px;
+            padding: 2px 5px;
+            font-size: 0.93em;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #e9f1fa;
+            color: #205a89;
+            border-radius: 20px;
+            padding: 4px 12px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px;
+            padding: 25px;
+        }
+
+        @media (max-width: 650px) {
+            .container {
+                padding: 12px;
+            }
+
+            header, section {
+                padding: 24px 20px;
+            }
+
+            header h1 {
+                font-size: 29px;
+            }
+
+            .formula {
+                font-size: 18px;
+            }
+
+            table {
+                font-size: 12px;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+
+            .container {
+                max-width: none;
+                padding: 0;
+            }
+
+            nav {
+                display: none;
+            }
+
+            header {
+                background: white;
+                color: var(--navy);
+                border: 1px solid var(--border);
+            }
+
+            header p {
+                color: var(--text);
+            }
+
+            section {
+                break-inside: avoid;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <span class="eyebrow">Špeciálna genetika 3</span>
+
+        <h1>Matematika a vysvetlivky</h1>
+
+        <p>
+            Prípad dvoch populácií – matematická a biologická
+            interpretácia simulácie, genetického driftu,
+            migrácie, zakladateľských línií a genealógie.
+        </p>
+    </header>
+
+    <nav>
+        <h2>Obsah dokumentu</h2>
+
+        <a href="#model">1. Základný model a symboly</a>
+        <a href="#frekvencie">2. Frekvencie alel</a>
+        <a href="#rozdiel">3. Genetický rozdiel D(t)</a>
+        <a href="#drift">4. Genetický drift</a>
+        <a href="#rodicia">5. Výber rodičov a migrácia</a>
+        <a href="#zakladatelia">6. Zakladateľské línie</a>
+        <a href="#ocakavanie">7. Očakávaný počet migrácií</a>
+        <a href="#mrca">8. Genealógia a MRCA</a>
+        <a href="#vysledky">9. Výsledky rozšírenia B</a>
+        <a href="#interpretacia">10. Ako interpretovať výsledky</a>
+    </nav>
+
+    <!-- ============================================= -->
+    <!-- 1. MODEL -->
+    <!-- ============================================= -->
+
+    <section id="model">
+
+        <span class="tag">Základy</span>
+
+        <h2>1. Základný model a symboly</h2>
+
+        <p>
+            Simulujeme dve malé haploidné populácie,
+            označené A a B.
+        </p>
+
+        <p>
+            V každej populácii je osem jedincov.
+            Sledujeme generácie od 0 do 10.
+        </p>
+
+        <p>
+            Každý jedinec má presne jedného rodiča
+            z predchádzajúcej generácie a dedí od neho
+            alelu aj označenie zakladateľa.
+        </p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Symbol</th>
+                    <th>Význam</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>t</td>
+                    <td>Číslo generácie (0 až 10)</td>
+                </tr>
+                <tr>
+                    <td>N<sub>A</sub></td>
+                    <td>Počet jedincov populácie A (8)</td>
+                </tr>
+                <tr>
+                    <td>N<sub>B</sub></td>
+                    <td>Počet jedincov populácie B (8)</td>
+                </tr>
+                <tr>
+                    <td>p<sub>A</sub>(t)</td>
+                    <td>Frekvencia červenej alely v A</td>
+                </tr>
+                <tr>
+                    <td>p<sub>B</sub>(t)</td>
+                    <td>Frekvencia červenej alely v B</td>
+                </tr>
+                <tr>
+                    <td>D(t)</td>
+                    <td>Absolútny rozdiel frekvencií alel</td>
+                </tr>
+                <tr>
+                    <td>m</td>
+                    <td>Pravdepodobnosť výberu rodiča z druhej populácie</td>
+                </tr>
+                <tr>
+                    <td>E[M]</td>
+                    <td>Očakávaný počet migračných udalostí</td>
+                </tr>
+                <tr>
+                    <td>MRCA</td>
+                    <td>Najbližší spoločný predok</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="note">
+            <strong>Dôležité:</strong>
+            V tomto modeli migrácia predstavuje
+            výber rodiča z druhej populácie.
+            Neznamená fyzické presťahovanie jedinca.
+        </div>
+
+    </section>
+
+    <!-- ============================================= -->
+    <!-- 2. FREKVENCIE -->
+    <!-- ============================================= -->
+
+    <section id="frekvencie">
+
+        <h2>2. Frekvencie alel</h2>
+
+        <h3>2.1 Frekvencia červenej alely v A</h3>
+
+        <p>
+            Frekvenciu vypočítame ako podiel počtu
+            červených jedincov a všetkých jedincov
+            v populácii A.
+        </p>
+
+        <div class="formula">
+            <math display="block">
+                <mrow>
+                    <msub><mi>p</mi><mi>A</mi></msub>
+                    <mo>(</mo><mi>t</mi><mo>)</mo>
+                    <mo>=</mo>
+                    <mfrac>
+                        <msub>
+                            <mi>n</mi>
+                            <mtext>červená A</mtext>
+                        </msub>
+                        <msub><mi>N</mi><mi>A</mi></msub>
+                    </mfrac>
+                </mrow>
+            </math>
+        </div>
+
+        <div class="example">
+            <strong>Príklad:</strong>
+
+            <p>
+                V populácii A je 6 červených jedincov
+                z celkových 8.
+            </p>
+
+            <div class="formula">
+                <math display="block">
+                    <mrow>
+                        <msub><mi>p</mi><mi>A</mi></msub>
+                        <mo>(</mo><mn>10</mn><mo>)</mo>
+                        <mo>=</mo>
+                        <mfrac><mn>6</mn><mn>8</mn></mfrac>
+                        <mo>=</mo>
+                        <mn>0,75</mn>
+                    </mrow>
+                </math>
+            </div>
+
+            <p>
+                Červenú alelu má 75 % jedincov populácie A.
+            </p>
+        </div>
+
+        <h3>2.2 Frekvencia červenej alely v B</h3>
+
+        <p>
+            Rovnakým spôsobom počítame frekvenciu
+            červenej alely v populácii B.
+        </p>
+
+        <div class="formula">
+            <math display="block">
+                <mrow>
+                    <msub><mi>p</mi><mi>B</mi></msub>
+                    <mo>(</mo><mi>t</mi><mo>)</mo>
+                    <mo>=</mo>
+                    <mfrac>
+                        <msub>
+                            <mi>n</mi>
+                            <mtext>červená B</mtext>
+                        </msub>
+                        <msub><mi>N</mi><mi>B</mi></msub>
+                    </mfrac>
+                </mrow>
+            </math>
+        </div>
+
+        <p>
+            Na začiatku simulácie platí:
+        </p>
+
+        <div class="formula">
+            <math display="block">
+                <mrow>
+                    <msub><mi>p</mi><mi>A</mi></msub>
+                    <mo>(</mo><mn>0</mn><mo>)</mo>
+                    <mo>=</mo><mn>1</mn>
+
+                    <mspace width="2em"/>
+
+                    <msub><mi>p</mi><mi>B</mi></msub>
+                    <mo>(</mo><mn>0</mn><mo>)</mo>
+                    <mo>=</mo><mn>0</mn>
+                </mrow>
+            </math>
+        </div>
+
+    </section>
+
+    <!-- ============================================= -->
+    <!-- 3. GENETICKÝ ROZDIEL -->
+    <!-- ============================================= -->
+
+    <section id="rozdiel">
+
+        <h2>3. Genetický rozdiel D(t)</h2>
+
+        <p>
+            Genetický rozdiel vyjadruje, o koľko
+            sa líšia frekvencie červenej alely
+            v dvoch populáciách.
+        </p>
+
+        <div class="formula">
+            <math display="block">
+                <mrow>
+                    <mi>D</mi>
+                    <mo>(</mo><mi>t</mi><mo>)</mo>
+                    <mo>=</mo>
+                    <mo>|</mo>
+                    <msub><mi>p</mi><mi>A</mi></msub>
+                    <mo>(</mo><mi>t</mi><mo>)</mo>
+                    <mo>−</mo>
+                    <msub><mi>p</mi><mi>B</mi></msub>
+                    <mo>(</mo><mi>t</mi><mo>)</mo>
+                    <mo>|</mo>
+                </mrow>
+            </math>
+        </div>
+
+        <div class="example">
+            <strong>Skutočný výsledok – B2, opakovanie 2</strong>
+
+            <p>
+                V generácii 10:
+            </p>
+
+            <p>
+                pA = 0,250 a pB = 0,625.
+            </p>
+
+            <div class="formula">
+                <math display="block">
+                    <mrow>
+                        <mi>D</mi><mo>(</mo><mn>10</mn><mo>)</mo>
+                        <mo>=</mo>
+                        <mo>|</mo>
+                        <mn>0,250</mn>
+                        <mo>−</mo>
+                        <mn>0,625</mn>
+                        <mo>|</mo>
+                        <mo>=</mo>
+                        <mn>0,375</mn>
+                    </mrow>
+                </math>
+            </div>
+        </div>
+
+        <p>
+            Ak D(t) = 0, frekvencie alel sú rovnaké.
+            Ak D(t) = 1, populácie sú úplne odlišné
+            v zastúpení červenej alely.
+        </p>
+
+        <div class="note">
+            Rovnaké frekvencie alel neznamenajú,
+            že jedinci majú rovnakých predkov.
+        </div>
+
+    </section>
+
+    <!-- ============================================= -->
+    <!-- 4. GENETICKÝ DRIFT -->
+    <!-- ============================================= -->
+
+    <section id="drift">
+
+        <h2>4. Genetický drift</h2>
+
+        <p>
+            Genetický drift je náhodná zmena
+            frekvencií alel spôsobená tým,
+            že rodičia sú vyberaní náhodne.
+        </p>
+
+        <p>
+            V našom modeli sa každý potomok
+            vytvára nezávislým výberom jedného
+            rodiča s vrátením.
+        </p>
+
+        <p>
+            V malej populácii môže aj náhoda
+            výrazne zmeniť zastúpenie alel.
+        </p>
+
+        <h3>Fixácia alely</h3>
+
+        <p>
+            Alelu označujeme za fixovanú v populácii,
+            keď ju nesú všetci jej jedinci.
+        </p>
+
+        <div class="formula">
+            <math display="block">
+                <mrow>
+                    <mi>p</mi><mo>=</mo><mn>1</mn>
+                    <mspace width="1em"/>
+                    <mtext>alebo</mtext>
+                    <mspace width="1em"/>
+                    <mi>p</mi><mo>=</mo><mn>0</mn>
+                </mrow>
+            </math>
+        </div>
+
+        <p>
+            Ak p = 1, fixovaná je červená alela.
+            Ak p = 0, fixovaná je modrá alela.
+        </p>
+
+        <p>
+            Ak je populácia izolovaná a všetci
+            jej jedinci majú rovnakú alelu,
+            bez mutácie sa druhá alela nemôže objaviť.
+        </p>
+
+    </section>
+
+    <!-- ============================================= -->
+    <!-- 5. RODIČIA A MIGRÁCIA -->
+    <!-- ============================================= -->
+
+    <section id="rodicia">
+
+        <h2>5. Náhodný výber rodičov a migrácia</h2>
+
+        <p>
+            Pri každom novom jedincovi program
+            najskôr rozhodne, z ktorej populácie
+            vyberie rodiča.
+        </p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Scenár</th>
+                    <th>Pravdepodobnosť migrácie</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>Izolácia</td>
+                    <td>m = 0</td>
+                </tr>
+                <tr>
+                    <td>Občasná migrácia</td>
+                    <td>m = 1/6 v každej generácii</td>
+                </tr>
+                <tr>
+                    <td>Úplné premiešanie</td>
+                    <td>m = 1/2 v každej generácii</td>
+                </tr>
+                <tr>
+                    <td>Rozšírenie B1</td>
+                    <td>m = 1/6 v generáciách 3, 4, 5</td>
+                </tr>
+                <tr>
+                    <td>Rozšírenie B2</td>
+                    <td>m = 1/2 iba v generácii 5</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Pravdepodobnosť voľby konkrétneho rodiča</h3>
+
+        <p>
+            Keď program vyberie rodičovskú populáciu,
+            z jej ôsmich jedincov vyberá rovnomerne.
+        </p>
+
+        <div class="formula">
+            <math display="block">
+                <mrow>
+                    <mi>P</mi>
+                    <mo>(</mo>
+                    <mtext>konkrétny rodič</mtext>
+                    <mo>|</mo>
+                    <mtext>vybraná populácia</mtext>
+                    <mo>)</mo>
+                    <mo>=</mo>
+                    <mfrac><mn>1</mn><mn>8</mn></mfrac>
+                </mrow>
+            </math>
+        </div>
+
+        <p>
+            Keďže sa vyberá s vrátením,
+            ten istý jedinec môže byť rodičom
+            viacerých potomkov.
+        </p>
+
+    </section>
+
+    <!-- ============================================= -->
+    <!-- 6. ZAKLADATELIA -->
+    <!-- ============================================= -->
+
+    <section id="zakladatelia">
+
+        <h2>6. Zakladateľské línie</h2>
+
+        <p>
+            V generácii 0 existuje 16 jedinečných
+            zakladateľov: A1 až A8 a B1 až B8.
+        </p>
+
+        <p>
+            Každý potomok zdedí označenie
+            pôvodného zakladateľa od rodiča.
+        </p>
+
+        <div class="formula">
+            <math display="block">
+                <mrow>
+                    <mi>F</mi>
+                    <mo>(</mo><mi>t</mi><mo>)</mo>
+                    <mo>=</mo>
+                    <mo>|</mo>
+                    <mi>Z</mi>
+                    <mo>(</mo><mi>t</mi><mo>)</mo>
+                    <mo>|</mo>
+                </mrow>
+            </math>
+        </div>
+
+        <p>
+            F(t) je počet jedinečných zakladateľských
+            označení prítomných v celom systéme.
+        </p>
+
+        <div class="example">
+            <strong>Príklad:</strong>
+
+            <p>
+                Ak sú v poslednej generácii
+                prítomné iba línie A4 a A5,
+                počet prežívajúcich línií je 2.
+            </p>
+
+            <p>
+                Zaniklo 16 − 2 = 14 pôvodných línií.
+            </p>
+        </div>
+
+        <div class="note">
+            Počet zakladateľských línií v jednotlivých
+            populáciách môže migráciou narásť.
+            Počet jedinečných línií v celom systéme
+            však nemôže narásť nad počet v
+            predchádzajúcej generácii.
+        </div>
+
+    </section>
+
+    <!-- ============================================= -->
+    <!-- 7. OČAKÁVANÉ MIGRÁCIE -->
+    <!-- ============================================= -->
+
+    <section id="ocakavanie">
+
+        <h2>7. Očakávaný počet migrácií</h2>
+
+        <p>
+            V každej novej generácii vzniká
+            16 potomkov, teda existuje
+            16 rozhodnutí o rodičovskej populácii.
+        </p>
+
+        <p>
+            Pri pravdepodobnosti migrácie m
+            je očakávaný počet migračných
+            udalostí v danej generácii:
+        </p>
+
+        <div class="formula">
+            <math display="block">
+                <mrow>
+                    <mi>E</mi>
+                    <mo>[</mo><mi>M</mi><mo>]</mo>
+                    <mo>=</mo>
+                    <mn>16</mn><mi>m</mi>
+                </mrow>
+            </math>
+        </div>
+
+        <h3>Variant B1</h3>
+
+        <p>
+            Migrácia prebieha počas troch generácií:
+            3, 4 a 5, s pravdepodobnosťou 1/6.
+        </p>
+
+        <div class="formula">
+            <math display="block">
+                <mrow>
+                    <mi>E</mi><mo>[</mo><mi>M</mi><mo>]</mo>
+                    <mo>=</mo>
+                    <mn>3</mn>
+                    <mo>×</mo>
+                    <mn>16</mn>
+                    <mo>×</mo>
+                    <mfrac><mn>1</mn><mn>6</mn></mfrac>
+                    <mo>=</mo>
+                    <mn>8</mn>
+                </mrow>
+            </math>
+        </div>
+
+        <h3>Variant B2</h3>
+
+        <p>
+            Migrácia prebieha iba pri tvorbe
+            generácie 5, s pravdepodobnosťou 1/2.
+        </p>
+
+        <div class="formula">
+            <math display="block">
+                <mrow>
+                    <mi>E</mi><mo>[</mo><mi>M</mi><mo>]</mo>
+                    <mo>=</mo>
+                    <mn>1</mn>
+                    <mo>×</mo>
+                    <mn>16</mn>
+                    <mo>×</mo>
+                    <mfrac><mn>1</mn><mn>2</mn></mfrac>
+                    <mo>=</mo>
+                    <mn>8</mn>
+                </mrow>
+            </math>
+        </div>
+
+        <p>
+            Oba varianty majú rovnaký očakávaný
+            počet migrácií, ale odlišné časové
+            rozloženie.
+        </p>
+
+        <div class="note">
+            Očakávaný počet nie je to isté ako
+            skutočný počet. V konkrétnych
+            simuláciách nemusí nastať presne
+            osem migrácií.
+        </div>
+
+    </section>
+
+    <!-- ============================================= -->
+    <!-- 8. MRCA -->
+    <!-- ============================================= -->
+
+    <section id="mrca">
+
+        <h2>8. Genealógia a MRCA</h2>
+
+        <p>
+            MRCA znamená Most Recent Common Ancestor,
+            teda najbližší spoločný predok.
+        </p>
+
+        <p>
+            Pri genealogickej analýze sledujeme
+            rodičovské línie vybraných jedincov
+            späť do generácie 0.
+        </p>
+
+        <p>
+            Ak majú dvaja jedinci spoločného
+            predka v generácii g, čas k MRCA
+            sa vypočíta:
+        </p>
+
+        <div class="formula">
+            <math display="block">
+                <mrow>
+                    <msub>
+                        <mi>T</mi>
+                        <mtext>MRCA</mtext>
+                    </msub>
+                    <mo>=</mo>
+                    <mn>10</mn>
+                    <mo>−</mo>
+                    <msub>
+                        <mi>g</mi>
+                        <mtext>MRCA</mtext>
+                    </msub>
+                </mrow>
+            </math>
+        </div>
+
+        <div class="example">
+            <strong>Skutočný výsledok:</strong>
+
+            <p>
+                V scenári občasnej migrácie,
+                opakovanie 2, sa MRCA vybranej
+                štvorice nachádzal v generácii 2.
+            </p>
+
+            <p>
+                Jeho ID bolo <code>B-2-1</code>.
+            </p>
+
+            <div class="formula">
+                <math display="block">
+                    <mrow>
+                        <msub>
+                            <mi>T</mi>
+                            <mtext>MRCA</mtext>
+                        </msub>
+                        <mo>=</mo>
+                        <mn>10</mn>
+                        <mo>−</mo>
+                        <mn>2</mn>
+                        <mo>=</mo>
+                        <mn>8</mn>
+                    </mrow>
+                </math>
+            </div>
+        </div>
+
+        <h3>Čo ak MRCA neexistuje v sledovanom období?</h3>
+
+        <p>
+            V takom prípade program označí
+            MRCA ako nenájdený.
+        </p>
+
+        <p>
+            To neznamená, že jedinci nikdy
+            nemohli mať spoločného predka.
+            Znamená to, že sa spoločný predok
+            nenachádza v zaznamenanej histórii
+            od generácie 0.
+        </p>
+
+        <h3>Počet migrácií v genealógii</h3>
+
+        <p>
+            Pri štvorici jedincov sa počítajú
+            jedinečné rodičovské spojenia,
+            ktoré prechádzajú medzi populáciami.
+        </p>
+
+        <p>
+            Ak sa dve genealogické línie zlúčia,
+            spoločná migračná hrana sa nezapočíta
+            dvakrát.
+        </p>
+
+    </section>
+
+    <!-- ============================================= -->
+    <!-- 9. SKUTOČNÉ VÝSLEDKY B -->
+    <!-- ============================================= -->
+
+    <section id="vysledky">
+
+        <h2>9. Výsledky rozšírenia B</h2>
+
+        <p>
+            Nasledujúca tabuľka obsahuje
+            skutočné výsledky štyroch simulácií
+            variantov B1 a B2.
+        </p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Variant</th>
+                    <th>Opakovanie</th>
+                    <th>Migrácie</th>
+                    <th>D(10)</th>
+                    <th>Zakladatelia</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>B1</td>
+                    <td>1</td>
+                    <td>7</td>
+                    <td>1,000</td>
+                    <td>2</td>
+                </tr>
+                <tr>
+                    <td>B1</td>
+                    <td>2</td>
+                    <td>6</td>
+                    <td>0,000</td>
+                    <td>3</td>
+                </tr>
+                <tr>
+                    <td>B2</td>
+                    <td>1</td>
+                    <td>7</td>
+                    <td>0,125</td>
+                    <td>4</td>
+                </tr>
+                <tr>
+                    <td>B2</td>
+                    <td>2</td>
+                    <td>9</td>
+                    <td>0,375</td>
+                    <td>4</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Priemerný genetický rozdiel</h3>
+
+        <p>
+            Aritmetický priemer vypočítame
+            ako súčet hodnôt vydelený počtom opakovaní.
+        </p>
+
+        <div class="formula">
+            <math display="block">
+                <mrow>
+                    <mover>
+                        <mi>D</mi>
+                        <mo>¯</mo>
+                    </mover>
+                    <mo>=</mo>
+                    <mfrac>
+                        <mrow>
+                            <msub><mi>D</mi><mn>1</mn></msub>
+                            <mo>+</mo>
+                            <msub><mi>D</mi><mn>2</mn></msub>
+                        </mrow>
+                        <mn>2</mn>
+                    </mfrac>
+                </mrow>
+            </math>
+        </div>
+
+        <div class="example">
+            <strong>Variant B1:</strong>
+            <p>(1,000 + 0,000) / 2 = 0,500</p>
+
+            <strong>Variant B2:</strong>
+            <p>(0,125 + 0,375) / 2 = 0,250</p>
+        </div>
+
+        <div class="note">
+            Pri dvoch opakovaniach nemožno
+            výsledky interpretovať ako všeobecný
+            štatistický dôkaz väčšej účinnosti
+            jedného variantu migrácie.
+        </div>
+
+    </section>
+
+    <!-- ============================================= -->
+    <!-- 10. INTERPRETÁCIA -->
+    <!-- ============================================= -->
+
+    <section id="interpretacia">
+
+        <h2>10. Ako interpretovať výsledky</h2>
+
+        <h3>Čo znamená nízke D(t)?</h3>
+
+        <p>
+            Populácie majú podobné frekvencie
+            červenej alely. Nemusí to znamenať,
+            že majú rovnakých predkov.
+        </p>
+
+        <h3>Čo znamená strata zakladateľov?</h3>
+
+        <p>
+            Niektoré pôvodné genealogické línie
+            už nemajú potomkov v sledovanej generácii.
+            Ide o jeden z prejavov genetického driftu.
+        </p>
+
+        <h3>Prečo môžu mať rovnaké scenáre iné výsledky?</h3>
+
+        <p>
+            Pretože rodičia sa vyberajú náhodne.
+            Rôzne hodnoty seed vedú k rôznym
+            realizáciám simulácie.
+        </p>
+
+        <h3>Čo znamená migrácia v rodokmeni?</h3>
+
+        <p>
+            Potomok si zvolil rodiča z druhej populácie.
+            Ide o tok genetickej informácie medzi
+            populáciami.
+        </p>
+
+        <h3>Prečo sú dôležité dve opakovania?</h3>
+
+        <p>
+            Umožňujú ukázať, že výsledok závisí
+            od náhodného výberu rodičov.
+            Na presnejšie štatistické závery
+            by však bolo potrebných viac opakovaní.
+        </p>
+
+        <div class="example">
+            <strong>Hlavný záver:</strong>
+
+            <p>
+                Genetický drift, migrácia a časové
+                rozloženie migrácie môžu ovplyvňovať
+                frekvencie alel aj genealogickú
+                štruktúru malých populácií.
+            </p>
+
+            <p>
+                Rovnaký očakávaný počet migrácií
+                nezaručuje rovnaký konečný genetický stav.
+            </p>
+        </div>
+
+    </section>
+
+    <div class="footer">
+        Prípad dvoch populácií |
+        Špeciálna genetika 3 |
+        Matematická dokumentácia projektu
+    </div>
+
+</div>
+
+</body>
+</html>
