@@ -3,6 +3,7 @@
 **Projekt zo Špeciálnej genetiky 3 – simulačné štúdium genetického driftu, migrácie a genealógie v dvoch malých
 populáciách.**
 
+**LINK**: https://7sedem7.github.io/Generator-SpecialGenetics/
 ## 1. Cieľ projektu
 
 Projekt simuluje genetický vývoj **dvoch haploidných populácií A a B** počas desiatich reprodukčných krokov. Sleduje,
