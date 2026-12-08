@@ -320,9 +320,3 @@ Pri poslednom úspešnom vykonaní program hlásil kontroly dedenia `OK`, 10 sim
    môžu zostať v prílohe.
 4. Záverečný report (cieľ, metodika, výsledky, diskusia, záver).
 5. Voliteľná študijná pomôcka vysvetľujúca všetky matematické vzorce, symboly a genealogické pojmy.
-
----
-
-**Poznámka k dokumentácii:** Tento README je pripravený podľa predložených častí
-súborov `simulacia.py`, `export.py`, `grafy.py`, konzolového výpisu a tabuľky rozšírenia B. Pred finálnym odovzdaním
-treba zosúladiť posledné drobné zmeny kódu a aktuálny názov súboru README v priečinku projektu.
